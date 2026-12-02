@@ -57,3 +57,5 @@ catalog:
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:8444eb383f36d577b2e76146519648d101e5c7db3ff6ad55c3f8f56af27c21e5 # 1.9.1
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:7c8e411b9c54a00dad3798858a6ab3f35322539c6601a068fe9c0f7ab1911852 # 1.8.3
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:029d766c4d9f339659da8b20644df820cf3e4ee61cc618adf3735138945c77ec # 1.9.2
+    - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:c82c12a95123970bb03afae635df841035ece621d49d2d1cc0ac4bedb9ef91df # 1.8.4
+    - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:319e2f4819384cbdf943d0a4fa6cbff9eb6ce5a0923d193f1fcf5a2ad1f1717a # 1.9.3
