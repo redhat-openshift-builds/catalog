@@ -57,9 +57,10 @@ catalog:
     # - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:fae5ad88d9ac7f97a1b207fd441c24a5fd7d7f6b818bb1fedf0ba0c8bb247e5f # 1.8.1
     # - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:f10ea49c62ae90ab5e50603805525d56dd05a2756f1f3ef7047b10e848334c33 # 1.8.2
     # - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:7c8e411b9c54a00dad3798858a6ab3f35322539c6601a068fe9c0f7ab1911852 # 1.8.3
-    # - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:c82c12a95123970bb03afae635df841035ece621d49d2d1cc0ac4bedb9ef91df # 1.8.4
+    # - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:91e775488fd4852f4c44f392fc58c680918c8b0b5d9fc5015914f20bc679ea5e # 1.8.4
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:9c501974b8249e50834aa7cdf5a120cb32f5fc3a00cc1f77e763c55029e33806 # 1.9.0
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:8444eb383f36d577b2e76146519648d101e5c7db3ff6ad55c3f8f56af27c21e5 # 1.9.1
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:029d766c4d9f339659da8b20644df820cf3e4ee61cc618adf3735138945c77ec # 1.9.2
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:319e2f4819384cbdf943d0a4fa6cbff9eb6ce5a0923d193f1fcf5a2ad1f1717a # 1.9.3
+    - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:bcdfb6239acfb57d4d45b5a98e835a29d0b8111a2c678f5c166a23f0ba5df794 # 1.9.4
     - registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:ae098630fe80e9af958cfbf48a3bad81e0947fe79263ef0a814d9308710488dd # 1.10.0

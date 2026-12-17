@@ -4732,7 +4732,7 @@ relatedImages:
   name: OPENSHIFT_BUILDS_BUILDAH
 schema: olm.bundle
 ---
-image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:c82c12a95123970bb03afae635df841035ece621d49d2d1cc0ac4bedb9ef91df
+image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:91e775488fd4852f4c44f392fc58c680918c8b0b5d9fc5015914f20bc679ea5e
 name: openshift-builds-operator.v1.8.4
 package: openshift-builds-operator
 properties:
@@ -4787,7 +4787,7 @@ properties:
       categories: Developer Tools, Integration & Delivery
       certified: "true"
       containerImage: registry.redhat.io/openshift-builds/openshift-builds-rhel9-operator
-      createdAt: "2026-11-30T08:21:56Z"
+      createdAt: "2026-12-18T08:04:48Z"
       description: Builds for Red Hat OpenShift is a framework for building container
         images on Kubernetes.
       features.operators.openshift.io/cnf: "false"
@@ -4882,9 +4882,9 @@ relatedImages:
   name: OPENSHIFT_BUILDS_IMAGE_BUNDLER
 - image: registry.redhat.io/openshift-builds/openshift-builds-image-processing-rhel9@sha256:6ac83491b6558e0a5753f8fd314fbc6220355b688cf6f40681388b48faa44435
   name: OPENSHIFT_BUILDS_IMAGE_PROCESSING
-- image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:c82c12a95123970bb03afae635df841035ece621d49d2d1cc0ac4bedb9ef91df
+- image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:91e775488fd4852f4c44f392fc58c680918c8b0b5d9fc5015914f20bc679ea5e
   name: ""
-- image: registry.redhat.io/openshift-builds/openshift-builds-rhel10-operator@sha256:1115c5801a59afb8bc95f1de10e680e9a733c9349bb3104f60ca2a46a5003380
+- image: registry.redhat.io/openshift-builds/openshift-builds-rhel9-operator@sha256:1115c5801a59afb8bc95f1de10e680e9a733c9349bb3104f60ca2a46a5003380
   name: OPENSHIFT_BUILDS_OPERATOR
 - image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel9@sha256:946eff3ada7389b77bfcb2ab8979505f4a04a356c1bd4ea52ba74c28c37df9c5
   name: OPENSHIFT_BUILDS_SHARED_RESOURCE
