@@ -8,6 +8,14 @@ name: openshift-builds-operator
 schema: olm.package
 ---
 entries:
+- name: openshift-builds-operator.v1.10.0
+  replaces: openshift-builds-operator.v1.9.4
+  skipRange: '>=1.8.0 <1.10.0'
+name: builds-1.10
+package: openshift-builds-operator
+schema: olm.channel
+---
+entries:
 - name: openshift-builds-operator.v1.8.0
 - name: openshift-builds-operator.v1.8.1
   replaces: openshift-builds-operator.v1.8.0
@@ -74,9 +82,182 @@ entries:
 - name: openshift-builds-operator.v1.9.4
   replaces: openshift-builds-operator.v1.9.3
   skipRange: '>=1.8.0 <1.9.4'
+- name: openshift-builds-operator.v1.10.0
+  replaces: openshift-builds-operator.v1.9.4
+  skipRange: '>=1.8.0 <1.10.0'
 name: latest
 package: openshift-builds-operator
 schema: olm.channel
+---
+image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:ae098630fe80e9af958cfbf48a3bad81e0947fe79263ef0a814d9308710488dd
+name: openshift-builds-operator.v1.10.0
+package: openshift-builds-operator
+properties:
+- type: olm.gvk
+  value:
+    group: operator.openshift.io
+    kind: OpenShiftBuild
+    version: v1alpha1
+- type: olm.gvk
+  value:
+    group: operator.shipwright.io
+    kind: ShipwrightBuild
+    version: v1alpha1
+- type: olm.package
+  value:
+    packageName: openshift-builds-operator
+    version: 1.10.0
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: |-
+        [
+          {
+            "apiVersion": "operator.openshift.io/v1alpha1",
+            "kind": "OpenShiftBuild",
+            "metadata": {
+              "name": "cluster"
+            },
+            "spec": {
+              "sharedResource": {
+                "state": "Enabled"
+              },
+              "shipwright": {
+                "build": {
+                  "state": "Enabled"
+                }
+              }
+            }
+          },
+          {
+            "apiVersion": "operator.shipwright.io/v1alpha1",
+            "kind": "ShipwrightBuild",
+            "metadata": {
+              "name": "cluster"
+            },
+            "spec": {
+              "targetNamespace": "openshift-builds"
+            }
+          }
+        ]
+      capabilities: Full Lifecycle
+      categories: Developer Tools, Integration & Delivery
+      certified: "true"
+      containerImage: registry.redhat.io/openshift-builds/openshift-builds-rhel9-operator
+      createdAt: "2026-12-08T12:54:37Z"
+      description: Builds for Red Hat OpenShift is a framework for building container
+        images on Kubernetes.
+      features.operators.openshift.io/cnf: "false"
+      features.operators.openshift.io/cni: "false"
+      features.operators.openshift.io/csi: "true"
+      features.operators.openshift.io/disconnected: "true"
+      features.operators.openshift.io/fips-compliant: "true"
+      features.operators.openshift.io/proxy-aware: "true"
+      features.operators.openshift.io/tls-profiles: "false"
+      features.operators.openshift.io/token-auth-aws: "false"
+      features.operators.openshift.io/token-auth-azure: "false"
+      features.operators.openshift.io/token-auth-gcp: "false"
+      operatorframework.io/cluster-monitoring: "true"
+      operatorframework.io/suggested-namespace: openshift-builds
+      operators.openshift.io/valid-subscription: '["OpenShift Container Platform",
+        "OpenShift Platform Plus"]'
+      operators.operatorframework.io/builder: operator-sdk-v1.42.3
+      operators.operatorframework.io/internal-objects: '["openshiftbuilds.operator.openshift.io","shipwrightbuilds.operator.shipwright.io"]'
+      operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+      repository: https://github.com/shipwright-io/operator
+      support: Red Hat
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: |-
+          OpenShiftBuild describes the desired state of Builds for OpenShift, and the status of
+          all deployed components.
+        displayName: Open Shift Build
+        kind: OpenShiftBuild
+        name: openshiftbuilds.operator.openshift.io
+        version: v1alpha1
+      - description: ShipwrightBuild represents the deployment of Shipwright's build
+          controller on a Kubernetes cluster.
+        displayName: Shipwright Build
+        kind: ShipwrightBuild
+        name: shipwrightbuilds.operator.shipwright.io
+        version: v1alpha1
+    description: "Builds for Red Hat OpenShift is an extensible build framework based
+      on the Shipwright project, \nwhich you can use to build container images on
+      an OpenShift Container Platform cluster. \nYou can build container images from
+      source code and Dockerfile by using image build tools, \nsuch as Source-to-Image
+      (S2I), Buildah, and Buildpacks. You can create and apply build resources, view
+      logs of build runs, \nand manage builds in your OpenShift Container Platform
+      namespaces.\n\n## Prerequisites\n\n* OpenShift Pipelines operator must be installed
+      before installing this operator\n\nRead more: [https://shipwright.io](https://shipwright.io)\n\n##
+      Features\n\n* Standard Kubernetes-native API for building container images from
+      source code and Dockerfile\n\n* Support for Source-to-Image (S2I) and Buildah
+      build strategies\n\n* Extensibility with your own custom build strategies\n\n*
+      Execution of builds from source code in a local directory\n\n* Shipwright CLI
+      for creating and viewing logs, and managing builds on the cluster\n\n* Integrated
+      user experience with the Developer perspective of the OpenShift Container Platform
+      web console\n"
+    displayName: Builds for Red Hat OpenShift Operator
+    installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - build
+    - shipwright
+    - tekton
+    - cicd
+    labels:
+      operatorframework.io/arch.amd64: supported
+      operatorframework.io/arch.arm64: supported
+      operatorframework.io/arch.ppc64le: supported
+      operatorframework.io/arch.s390x: supported
+    links:
+    - name: Documentation
+      url: https://docs.redhat.com/en/documentation/builds_for_red_hat_openshift/1.10
+    - name: Builds for Openshift
+      url: https://github.com/redhat-openshift-builds/operator
+    maintainers:
+    - email: openshift-builds@redhat.com
+      name: Red Hat OpenShift Builds Team
+    maturity: stable
+    minKubeVersion: 1.25.0
+    provider:
+      name: Red Hat
+      url: https://www.redhat.com
+relatedImages:
+- image: registry.redhat.io/openshift-builds/openshift-builds-controller-rhel9@sha256:347c940785732eb99e45fa77b5c8c5d7cdeb8d36a87eed8d624aa5aee05c775f
+  name: OPENSHIFT_BUILDS_CONTROLLER
+- image: registry.redhat.io/openshift-builds/openshift-builds-git-cloner-rhel9@sha256:9ea745ccb4df01e326dbde4191c2e29f572f4a8a0f6eef8bb9a8af4657961015
+  name: OPENSHIFT_BUILDS_GIT_CLONER
+- image: registry.redhat.io/openshift-builds/openshift-builds-image-bundler-rhel9@sha256:a2270a8fcc00879dbb30a2cf6c210abbd9f136b0fdaaec41555a86e2a2dd4f5d
+  name: OPENSHIFT_BUILDS_IMAGE_BUNDLER
+- image: registry.redhat.io/openshift-builds/openshift-builds-image-processing-rhel9@sha256:c271df92bac7065a9d516ffa9ac14e73e3a625b46b32199cb19c9ccda8015c48
+  name: OPENSHIFT_BUILDS_IMAGE_PROCESSING
+- image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:ae098630fe80e9af958cfbf48a3bad81e0947fe79263ef0a814d9308710488dd
+  name: ""
+- image: registry.redhat.io/openshift-builds/openshift-builds-rhel9-operator@sha256:a42f0d3d2c9733d6d48fc088e231602939ab71c293b1babe4cf13b07cad3e545
+  name: OPENSHIFT_BUILDS_OPERATOR
+- image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel9@sha256:a1adfabfa77d3f530878cd806a867529cde108172e873d7df7787ad1476e9f5b
+  name: OPENSHIFT_BUILDS_SHARED_RESOURCE
+- image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel9@sha256:e6a6f15dd30b62a2cdd244f4a7aed6467c40880431bd99da622bae13ed510e55
+  name: OPENSHIFT_BUILDS_SHARED_RESOURCE_WEBHOOK
+- image: registry.redhat.io/openshift-builds/openshift-builds-waiters-rhel9@sha256:37e65bfb6991e6e53c60f90f1f5a6f83b689963c79b0a224a474d23cbcde8559
+  name: OPENSHIFT_BUILDS_WAITER
+- image: registry.redhat.io/openshift-builds/openshift-builds-webhook-rhel9@sha256:9c212e0d9639d3323e06741561c5a836f703f8dd166578fe9720038cd6af52d7
+  name: OPENSHIFT_BUILDS_WEBHOOK
+- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:0202261cbf19ccba0c4e245837f4ba94f2e6681dd72868a82606c1ecf5fb25c1
+  name: OPENSHIFT_BUILDS_SHARED_RESOURCE_NODE_REGISTRAR
+- image: registry.redhat.io/source-to-image/source-to-image-rhel9@sha256:6ab19a75472b27d29d61554fcee42e0ab576e8e1b216a4af6d4807ccaef809d8
+  name: OPENSHIFT_BUILDS_SOURCE_TO_IMAGE
+- image: registry.redhat.io/ubi9/buildah@sha256:145738f702164cf0c0eeab58fc12b34782ac43c3ec9a025dcce08e74f147eda3
+  name: OPENSHIFT_BUILDS_BUILDAH
+schema: olm.bundle
 ---
 image: registry.redhat.io/openshift-builds/openshift-builds-operator-bundle@sha256:b5e71156c80f4b61fde538d96d7142a2770a94f7bb51b53e6ba9f70e5b710022
 name: openshift-builds-operator.v1.8.0
@@ -1792,6 +1973,61 @@ relatedImages:
   name: OPENSHIFT_BUILDS_BUILDAH
 schema: olm.bundle
 ---
-entries: []
+entries:
+- message: '''builds-1.8'' has reached the end of maintenance support. Please upgrade
+    to ''builds-1.9''.'
+  reference:
+    name: builds-1.8
+    schema: olm.channel
+- message: '''openshift-builds-operator.v1.8.0'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.8.0
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.8.1'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.8.1
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.8.2'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.8.2
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.8.3'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.8.3
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.8.4'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.8.4
+    schema: olm.bundle
+- message: '''builds-1.9'' has reached the end of maintenance support. Please upgrade
+    to ''builds-1.9''.'
+  reference:
+    name: builds-1.9
+    schema: olm.channel
+- message: '''openshift-builds-operator.v1.9.0'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.9.0
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.9.1'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.9.1
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.9.2'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.9.2
+    schema: olm.bundle
+- message: '''openshift-builds-operator.v1.9.3'' has reached the end of maintenance
+    support. Please upgrade to ''openshift-builds-operator.v1.9.4''.'
+  reference:
+    name: openshift-builds-operator.v1.9.3
+    schema: olm.bundle
 package: openshift-builds-operator
 schema: olm.deprecations
